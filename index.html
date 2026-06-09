@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartel Digital: Mantenimiento de Computadoras</title>
+    <style>
+        /* --- ESTILOS GENERALES Y CONFIGURACIÓN --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- ENCABEZADO DEL CARTEL --- */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL DE LAS TARJETAS --- */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* --- ESTILO DE CADA SECCIÓN / TARJETA --- */
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #a855f7;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #a855f7;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- ADVERTENCIA / NOTA IMPORTANTE --- */
+        .alert {
+            background: rgba(234, 179, 8, 0.1);
+            border-left: 4px solid #eab308;
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #fde047;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- LISTA DE PASOS ESTILIZADA --- */
+        ol {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        ol li {
+            counter-increment: steps;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-left: 2.5rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        ol li::before {
+            content: counter(steps);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 1.8rem;
+            height: 1.8rem;
+            background: linear-gradient(135deg, #38bdf8, #a855f7);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        ol li strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            margin-top: 4rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Guía de Mantenimiento</h1>
+        <p>Optimiza el rendimiento, almacenamiento y velocidad de tu sistema con estos tres procesos fundamentales.</p>
+    </header>
+
+    <div class="container">
+
+        <section class="card">
+            <h2><span>💾</span> 1. Desfragmentar el Disco</h2>
+            <div class="alert">
+                <strong>Nota:</strong> Realiza esto solo en discos mecánicos (HDD). No es necesario ni recomendado desfragmentar discos de estado sólido (SSD).
+            </div>
+            <ol>
+                <li>
+                    <strong>Buscar la herramienta:</strong>
+                    Presiona la tecla <em>Windows</em>, escribe "Desfragmentar y optimizar unidades" y pulsa <em>Enter</em>.
+                </li>
+                <li>
+                    <strong>Seleccionar la unidad:</strong>
+                    Haz clic sobre el disco duro principal que deseas optimizar (normalmente la unidad C:).
+                </li>
+                <li>
+                    <strong>Analizar el estado:</strong>
+                    Haz clic en el botón <em>"Analizar"</em> para comprobar el porcentaje de fragmentación actual.
+                </li>
+                <li>
+                    <strong>Ejecutar la optimización:</strong>
+                    Si el porcentaje es alto, haz clic en <em>"Optimizar"</em>. El sistema comenzará a reordenar los archivos.
+                </li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2><span>⚡</span> 2. Activar los Núcleos</h2>
+            <div class="alert">
+                <strong>Importante:</strong> Windows gestiona los núcleos automáticamente, pero este ajuste asegura el arranque a máxima potencia.
+            </div>
+            <ol>
+                <li>
+                    <strong>Abrir Ejecutar:</strong>
+                    Presiona la combinación de teclas <em>Windows + R</em> para abrir la ventana de comandos rápidos.
+                </li>
+                <li>
+                    <strong>Comando de configuración:</strong>
+                    Escribe <code style="color: #38bdf8;">msconfig</code> en el cuadro de texto y haz clic en <em>Aceptar</em>.
+                </li>
+                <li>
+                    <strong>Opciones de Arranque:</strong>
+                    Ve a la pestaña <em>"Arranque"</em> en la parte superior y haz clic en el botón <em>"Opciones avanzadas..."</em>.
+                </li>
+                <li>
+                    <strong>Habilitar procesadores:</strong>
+                    Marca la casilla <em>"Número de procesadores"</em>, despliega el menú y selecciona el número más alto disponible.
+                </li>
+                <li>
+                    <strong>Guardar y reiniciar:</strong>
+                    Haz clic en <em>Aceptar</em>, luego en <em>Aplicar</em> y reinicia tu equipo para que los cambios surtan efecto.
+                </li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2><span>🗂️</span> 3. Crear Partición de Disco</h2>
+            <div class="alert">
+                <strong>Consejo:</strong> Útil para separar tus archivos personales de los archivos del sistema operativo por seguridad.
+            </div>
+            <ol>
+                <li>
+                    <strong>Administrador de discos:</strong>
+                    Haz clic derecho sobre el botón de Inicio de Windows y selecciona <em>"Administración de discos"</em>.
+                </li>
+                <li>
+                    <strong>Reducir volumen existente:</strong>
+                    Busca tu disco principal, haz clic derecho sobre él y selecciona la opción <em>"Reducir volumen..."</em>.
+                </li>
+                <li>
+                    <strong>Asignar el tamaño:</strong>
+                    Introduce la cantidad de espacio (en MB) que deseas quitarle al disco para tu nueva partición y haz clic en <em>Reducir</em>.
+                </li>
+                <li>
+                    <strong>Nuevo volumen simple:</strong>
+                    Verás un espacio en negro que dice "No asignado". Haz clic derecho sobre él y elige <em>"Nuevo volumen simple"</em>.
+                </li>
+                <li>
+                    <strong>Formatear y finalizar:</strong>
+                    Sigue el asistente, asigna una letra a la unidad (por ejemplo, D:) y finaliza el proceso para dejarla lista.
+                </li>
+            </ol>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Cartel de Mantenimiento Digital • Desarrollado en HTML Puro y CSS Técnico</p>
+    </footer>
+
+</body>
+</html>
